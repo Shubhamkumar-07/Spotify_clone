@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #121212;
+    color: white;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    background: #000;
+    padding: 25px;
+}
+
+.sidebar h2 {
+    color: #1db954;
+    margin-bottom: 30px;
+}
+
+.sidebar p {
+    cursor: pointer;
+    margin: 18px 0;
+    font-size: 15px;
+    color: #b3b3b3;
+    transition: color 0.3s;
+}
+
+.sidebar p:hover {
+    color: white;
+}
+
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 20px;
+
+
+    .main h1 {
+        margin-bottom: 20px;
+    }
+
+    .main {
+        padding-bottom: 80px;
+    }
+
+
+    .main {
+        padding: 20px;
+        padding-bottom: 100px;
+        /* space for player */
+    }
+
+
+}
+
+.song-card {
+    background: #181818;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 12px;
+    text-align: center;
+    transition: transform 0.3s, background 0.3s;
+    <button class="like-btn" onclick="likeSong('song1.mp3', this)">♡</button>
+}
+
+.song-card:hover {
+    background: #282828;
+    transform: scale(1.05);
+}
+
+
+.song-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+button {
+    background: #1db954;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+#search {
+    width: 320px;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: none;
+    margin: 20px 0 30px 0;
+    outline: none;
+    font-size: 14px;
+}
+
+.songs {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.player-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+
+    background: #181818;
+    border-top: 1px solid #282828;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 14px;
+    z-index: 1000;
+}
+
+.image-box {
+    position: relative;
+}
+
+.image-box img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Play button on image */
+.play-btn {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+
+    background: #1db954;
+    color: black;
+    font-size: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+/* Show on hover */
+.song-card:hover .play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover effect */
+.play-btn:hover {
+    transform: scale(1.1);
+    background: #1ed760;
+}
+/* Show button on hover (Spotify style) */
+.song-card:hover .play-btn {
+    display: block;
+}
+
+#progress {
+    width: 300px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+function nextSong() {
+    currentIndex=(currentIndex + 1) % songs.length;
+    player.src=songs[currentIndex];
+    player.play();
+    nowPlaying.innerText="Now Playing: "+songs[currentIndex];
+}
+
+function prevSong() {
+    currentIndex=(currentIndex - 1 + songs.length) % songs.length;
+    player.src=songs[currentIndex];
+    player.play();
+    nowPlaying.innerText="Now Playing: "+songs[currentIndex];
+}
+.songs {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.song-card {
+    width: 200px;
+}

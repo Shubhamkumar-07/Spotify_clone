@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Spotify</h2>
+        <p>🏠 Home</p>
+        <p>🔍 Search</p>
+        <p>📁 Your Library</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <h1>Popular Songs</h1>
+
+        <input type="text" id="search" placeholder="Search songs..." onkeyup="searchSong()">
+
+        <!-- SONGS CONTAINER -->
+        <div class="songs">
+
+            <!-- SONG 1 -->
+            <div class="song-card">
+                <div class="image-box">
+                    <img src="cover1.jpg">
+
+                    <button class="play-btn" onclick="togglePlay(this, 'song1.mp3.mp3')">▶</button>
+                </div>
+
+                <p>Song 1</p>
+
+                <button class="like-btn" onclick="likeSong('song1.mp3.mp3', this)">♡</button>
+            </div>
+
+            <!-- SONG 2 -->
+            <div class="song-card">
+                <div class="image-box">
+                    <img src="cover2.jpg">
+
+                    <button class="play-btn" onclick="togglePlay(this, 'song2.mp3.mp3')">▶</button>
+                </div>
+
+                <p>Song 2</p>
+
+                <button class="like-btn" onclick="likeSong('song2.mp3.mp3', this)">♡</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- BOTTOM PLAYER -->
+<div class="player-bar">
+    <button onclick="prevSong()">⏮</button>
+
+    <p id="nowPlaying">No song playing</p>
+
+    <input type="range" id="progress" value="0" min="0" max="100">
+
+    <button onclick="nextSong()">⏭</button>
+</div>
+
+<audio id="audioPlayer"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
